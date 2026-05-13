@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const writing = (await getCollection('writing', ({ data }) =>
+  import.meta.env.PROD ? !data.draft : true
+)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout title="J R — backend writing" description="Backend Java and fintech field notes.">
+  <h1>J R</h1>
+  <p>
+    Backend Java developer working near money.
+  </p>
+  <p>
+    Writing about reliability, fintech edge cases, Java, backend systems, and the parts of
+    software that become interesting when correctness matters.
+  </p>
+
+  <h2>Writing</h2>
+  <ul>
+    {writing.slice(0, 5).map((post) => (
+      <li>
+        <time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0,10)}</time>
+        {'  '}
+        <a href={`/writing/${post.slug}/`}>{post.data.title}</a>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Elsewhere</h2>
+  <p class="meta">GitHub · LinkedIn · Email</p>
+</BaseLayout>
