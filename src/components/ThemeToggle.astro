@@ -1,0 +1,23 @@
+<button id="theme-toggle" aria-label="Toggle theme" class="theme-toggle">theme</button>
+
+<script is:inline>
+  const root = document.documentElement;
+  const storageKey = 'jr-theme';
+
+  const applyTheme = (theme) => {
+    root.dataset.theme = theme;
+  };
+
+  const getSystemTheme = () =>
+    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+  const stored = localStorage.getItem(storageKey);
+  applyTheme(stored || getSystemTheme());
+
+  const btn = document.getElementById('theme-toggle');
+  btn?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(storageKey, next);
+    applyTheme(next);
+  });
+</script>

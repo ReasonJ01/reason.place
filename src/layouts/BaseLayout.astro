@@ -1,0 +1,101 @@
+---
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/" class="wordmark">Home</a>
+        <div class="links">
+          <a href="/writing/">writing</a>
+          <ThemeToggle />
+        </div>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #fbf1c7;
+    --paper: #f2e5bc;
+    --text: #3c3836;
+    --muted: #665c54;
+    --accent: #79740e;
+    --accent-soft: #98971a;
+    --border: #d5c4a1;
+    --code-bg: #ebdbb2;
+  }
+
+  :root[data-theme='dark'] {
+    --bg: #282828;
+    --paper: #32302f;
+    --text: #ebdbb2;
+    --muted: #bdae93;
+    --accent: #b8bb26;
+    --accent-soft: #8ec07c;
+    --border: #504945;
+    --code-bg: #1d2021;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --bg: #282828;
+      --paper: #32302f;
+      --text: #ebdbb2;
+      --muted: #bdae93;
+      --accent: #b8bb26;
+      --accent-soft: #8ec07c;
+      --border: #504945;
+      --code-bg: #1d2021;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  main, header nav {
+    width: min(44rem, calc(100% - 2.5rem));
+    margin-inline: auto;
+  }
+
+  header { border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .links { display: flex; gap: 1rem; align-items: center; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-soft); text-decoration: underline; }
+  .wordmark { font-weight: 700; }
+  h1,h2,h3 { line-height: 1.2; }
+  time, .meta, .theme-toggle, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .theme-toggle { background: none; border: 1px solid var(--border); color: var(--accent); padding: 0.2rem 0.5rem; cursor: pointer; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); padding: 1rem; overflow-x: auto; }
+  code { background: color-mix(in oklab, var(--code-bg) 65%, transparent); padding: 0.1rem 0.25rem; }
+  img { max-width: 100%; height: auto; }
+</style>

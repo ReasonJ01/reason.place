@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, getEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+if (!slug) throw new Error('Missing slug');
+
+let post = await getEntry('writing', slug);
+if (!post) {
+  post = await getCollection('writing', (entry) => entry.slug === slug).then((items) => items[0]);
+}
+if (!post) throw new Error(`Post not found: ${slug}`);
+if (import.meta.env.PROD && post.data.draft) throw new Error('Draft post unavailable in production.');
+const { Content } = await post.render();
+---
+
+<BaseLayout title={`${post.data.title} — J R`} description={post.data.description}>
+  <article>
+    <h1>{post.data.title}</h1>
+    <p class="meta">
+      <time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</time>
+      {post.data.updated && (
+        <>
+          {' · updated '}
+          <time datetime={post.data.updated.toISOString()}>{post.data.updated.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</time>
+        </>
+      )}
+    </p>
+    {post.data.tags && post.data.tags.length > 0 && (
+      <p class="meta">{post.data.tags.join(' · ')}</p>
+    )}
+    <Content />
+  </article>
+</BaseLayout>
