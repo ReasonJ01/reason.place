@@ -7,7 +7,7 @@ The repository root is the home site for `https://reason.place/`. It currently l
 ## Structure
 
 - `/` — `reason.place` home
-- `sites/<name>/` — standalone microsites such as `scents.reason.place`
+- `sites/<name>/` — standalone microsites such as `books.reason.place`
 
 `recipes.reason.place` remains in its own `ReasonJ01/Recipes` repository because it has its own build, content, and tests.
 
@@ -22,6 +22,6 @@ For the home site:
 - Build output directory: `.`
 - Custom domain: `reason.place`
 
-For a microsite under `sites/<name>/`, create another Cloudflare Pages project from the same repository and use that directory as its build output directory. For example, `scents.reason.place` would publish from `sites/scents`.
+For a microsite under `sites/<name>/`, create another Cloudflare Pages project from the same repository and use that directory as its build output directory. For example, `books.reason.place` would publish from `sites/books`.
 
 No shared build system is required unless the microsites grow enough to justify one.
