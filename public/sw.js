@@ -1,13 +1,13 @@
-const CACHE_NAME = "recipe-catalogue-v8";
+const CACHE_NAME = "recipe-catalogue-v9";
 
 const STATIC_ASSETS = [
   "/recipes/",
   "/fonts/source-sans-3.woff2",
   "/canopy/navigation.js",
-  "/canopy/breeze.js?v=3",
+  "/canopy/breeze.js?v=4",
   "/canopy/branches.js",
   "/css/base.css?v=10",
-  "/css/layout.css?v=11",
+  "/css/layout.css?v=12",
   "/css/catalogue.css?v=11",
   "/css/recipe.css?v=10",
   "/css/print.css?v=10",

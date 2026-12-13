@@ -56,8 +56,6 @@ function render(page) {
     const element = page.head.querySelector(selector);
     if (element) document.head.append(element);
   }
-  // Move the original pause button with its state and event listener intact.
-  page.querySelector("#motion").replaceWith(document.querySelector("#motion"));
   document.querySelector(".notebook").replaceWith(page.querySelector(".notebook"));
   document.querySelector("#main").focus({ preventScroll: true });
 }
