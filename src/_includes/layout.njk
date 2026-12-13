@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>{% if recipe %}{{ recipe.data.title }} — Recipe Notebook{% else %}Recipe Notebook{% endif %}</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css?v=5">
+  <link rel="stylesheet" href="/css/layout.css?v=5">
+  <link rel="stylesheet" href="/css/view-transitions.css?v=5">
+  <link rel="stylesheet" href="/css/catalogue.css?v=5">
+  <link rel="stylesheet" href="/css/recipe.css?v=6">
+  <link rel="stylesheet" href="/css/print.css?v=5" media="print">
+  <link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="notebook">
+    <header class="site-header">
+      <a class="wordmark" href="/" {% if not recipe %}aria-current="page"{% endif %}>Recipe notebook<span aria-hidden="true">.</span></a>
+      {% if recipe %}<a class="contents-link" href="/">Contents</a>{% else %}<span class="site-header__count">{{ collections.recipes | length }} recipes</span>{% endif %}
+    </header>
+    <main id="main" tabindex="-1">
+      {{ content | safe }}
+    </main>
+    <footer class="site-footer">
+      <a href="https://reason.place/">reason.place</a>
+      {% if recipe %}<a href="/">Back to contents <span aria-hidden="true">↑</span></a>{% endif %}
+    </footer>
+  </div>
+  <script>
+    if ("serviceWorker" in navigator) {
+      if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+          regs.forEach(function(r) { r.unregister(); });
+        });
+      } else {
+        navigator.serviceWorker.register("/sw.js");
+      }
+    }
+  </script>
+</body>
+</html>

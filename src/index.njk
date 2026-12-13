@@ -1,0 +1,16 @@
+---
+layout: layout.njk
+title: Recipe Notebook
+---
+
+<header class="notebook-heading">
+  <p class="notebook-heading__eyebrow">Recipe notebook</p>
+  <h1>Contents</h1>
+  <p class="notebook-heading__intro">Baking, cooking, and notes worth making again.</p>
+</header>
+
+<div class="catalogue">
+  {% for recipe in collections.recipes %}
+  {% include "recipe-card.njk" %}
+  {% endfor %}
+</div>
