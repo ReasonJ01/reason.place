@@ -7,16 +7,6 @@ const md = new markdownIt();
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "public/_headers": "_headers" });
-  eleventyConfig.addPassthroughCopy({ "public/_redirects": "_redirects" });
-  eleventyConfig.addCollection("writing", api =>
-    api.getFilteredByGlob("src/blog/*.md").filter(post => !post.data.draft)
-      .sort((a, b) => b.date - a.date)
-  );
-  eleventyConfig.addFilter("isoDate", value => new Date(value).toISOString().slice(0, 10));
-  eleventyConfig.addFilter("shortDate", value => new Date(value).toLocaleDateString("en-GB", {
-    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
-  }));
-
   eleventyConfig.addPassthroughCopy({ "public/css": "css" });
   eleventyConfig.addPassthroughCopy({ "public/images": "images" });
   eleventyConfig.addPassthroughCopy({ "public/icons": "icons" });
