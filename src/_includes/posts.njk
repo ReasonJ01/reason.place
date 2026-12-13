@@ -1,0 +1,13 @@
+<ul class="posts">
+  {% for post in collections.writing %}
+  {% if not limit or loop.index <= limit %}
+  <li>
+    <a href="{{ post.url }}">
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | shortDate }}</time>
+      <strong>{{ post.data.title | escape }}</strong>
+      <span aria-hidden="true">→</span>
+    </a>
+  </li>
+  {% endif %}
+  {% endfor %}
+</ul>

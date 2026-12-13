@@ -24,26 +24,31 @@
 }
 .wordmark span { color: var(--color-accent); }
 
-.contents-link,
-.site-header__count {
-  color: var(--color-text-muted);
-  font: 500 .9375rem/1.5 var(--font-meta);
-}
+nav { display: flex; gap: 1.25rem; }
+nav a { font-size: .9375rem; padding-block: .6rem; color: inherit; text-decoration: none; }
+nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--color-accent); }
 
-.contents-link {
-  padding: .35rem .55rem;
-  border-radius: var(--radius-md);
-  text-decoration: none;
-}
-.contents-link:hover { background: var(--color-note); color: var(--color-text); }
-
-.site-header__count {
-  padding: .25rem .6rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-note);
-  color: var(--color-text-muted);
-  font-size: .8125rem;
-  font-weight: 600;
+.home { display: grid; gap: 3rem; }
+.home h2 { font-size: 1.6rem; }
+.home h2 a, .posts a, .shelf a { color: inherit; text-decoration: none; }
+.home h2 span, .posts span, .home a:hover, .posts a:hover { color: var(--color-accent-hover); }
+.home p, .posts time, .byline { color: var(--color-text-muted); }
+.home p { margin: .25rem 0 1.5rem; }
+.shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.shelf a { font-size: .9rem; font-weight: 600; overflow-wrap: anywhere; }
+.shelf img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: .75rem; margin-bottom: .6rem; }
+.posts { padding: 0; margin: 0; list-style: none; }
+.posts li { border-top: 1px solid var(--color-border); }
+.posts a { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; padding-block: 1rem; }
+.posts time { grid-column: 1/-1; font-size: .85rem; }
+.posts strong { font-weight: 600; }
+.post { max-width: 44rem; margin: clamp(2rem, 6vw, 5rem) auto; font-size: 1.125rem; }
+.post h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.08; margin: 1.5rem 0 .75rem; }
+.post p { margin-bottom: 1.5rem; }
+.post a, .byline { font-size: .925rem; }
+.post pre { overflow: auto; background: var(--color-note); padding: 1rem; border-radius: .75rem; }
+@media (min-width: 54rem) {
+  .home { grid-template-columns: 1.15fr 1fr; gap: 6%; }
 }
 
 .site-footer {

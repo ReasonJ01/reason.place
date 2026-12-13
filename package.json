@@ -1,11 +1,11 @@
 {
   "name": "recipes",
   "version": "1.0.0",
-  "description": "A static recipe catalogue site",
+  "description": "Personal site, recipes and writing",
   "scripts": {
     "validate": "node scripts/validate-recipes.js",
     "test": "node --test",
-    "check": "npm test && npm run build",
+    "check": "npm test && npm run build && node scripts/check-site.js",
     "prebuild": "npm run validate && node scripts/generate-icons.js",
     "build": "eleventy",
     "serve": "eleventy --serve"

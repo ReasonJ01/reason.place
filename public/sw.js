@@ -1,7 +1,7 @@
 const CACHE_NAME = "recipe-catalogue-v5";
 
 const STATIC_ASSETS = [
-  "/",
+  "/recipes/",
   "/css/base.css?v=5",
   "/css/layout.css?v=5",
   "/css/catalogue.css?v=5",

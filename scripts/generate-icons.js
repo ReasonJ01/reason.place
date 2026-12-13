@@ -28,4 +28,3 @@ sizes.forEach((size) => {
   );
   console.log(`Generated icon-${size}.png`);
 });
-

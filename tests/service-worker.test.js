@@ -10,7 +10,7 @@ function setup(fetch) {
   const entries = new Map();
   const deleted = [];
   const cache = { put: async (request, response) => entries.set(request.url, response) };
-  const self = { location: { origin: "https://recipes.reason.place" }, addEventListener: (name, handler) => { handlers[name] = handler; }, clients: { claim() {} } };
+  const self = { location: { origin: "https://reason.place" }, addEventListener: (name, handler) => { handlers[name] = handler; }, clients: { claim() {} } };
   vm.runInNewContext(code, {
     self, URL, fetch,
     caches: {
@@ -20,7 +20,7 @@ function setup(fetch) {
       delete: async (key) => deleted.push(key),
     },
   });
-  const navigate = async (url = self.location.origin + "/") => {
+  const navigate = async (url = self.location.origin + "/recipes/") => {
     let result;
     const pending = [];
     handlers.fetch({ request: { method: "GET", mode: "navigate", url }, respondWith: (promise) => { result = promise; }, waitUntil: (promise) => pending.push(promise) });
@@ -33,7 +33,7 @@ const page = (body, status = 200) => ({ body, status, type: "basic", clone() { r
 
 test("online navigation replaces the old catalogue and caches the new one", async () => {
   const app = setup(async () => page("New recipe catalogue"));
-  const url = "https://recipes.reason.place/";
+  const url = "https://reason.place/recipes/";
   app.entries.set(url, page("Old catalogue"));
   assert.equal((await app.navigate()).body, "New recipe catalogue");
   assert.equal(app.entries.get(url).body, "New recipe catalogue");
@@ -41,7 +41,7 @@ test("online navigation replaces the old catalogue and caches the new one", asyn
 
 test("a previously visited recipe remains available offline", async () => {
   const app = setup(async () => { throw new Error("Offline"); });
-  const url = "https://recipes.reason.place/recipes/brownies/";
+  const url = "https://reason.place/recipes/brownies/";
   app.entries.set(url, page("Brownies"));
   assert.equal((await app.navigate(url)).body, "Brownies");
   await assert.rejects(app.navigate(), /Offline/);
@@ -49,7 +49,7 @@ test("a previously visited recipe remains available offline", async () => {
 
 test("removed pages show the server response instead of stale cached content", async () => {
   const app = setup(async () => page("Not found", 404));
-  app.entries.set("https://recipes.reason.place/", page("Old page"));
+  app.entries.set("https://reason.place/recipes/", page("Old page"));
   assert.equal((await app.navigate()).status, 404);
 });
 
