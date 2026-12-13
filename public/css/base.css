@@ -73,3 +73,16 @@ h1, h2, h3 { letter-spacing: -.025em; }
   *, *::before, *::after { scroll-behavior: auto !important; }
   .recipe-card { transition: none; }
 }
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #0d1511;
+    --color-text: #e5e7de;
+    --color-text-muted: #a4b3a7;
+    --color-accent: #97b9a1;
+    --color-accent-hover: #c9dfcc;
+    background: var(--color-bg);
+  }
+  ::selection { background: #355644; color: #fff; }
+}

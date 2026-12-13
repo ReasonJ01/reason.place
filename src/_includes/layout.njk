@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fdfbf6">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0d1511" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fdfbf6" media="(prefers-color-scheme: light)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>{% if recipe %}{{ recipe.data.title | escape }} — {% elif title %}{{ title | escape }} — {% endif %}reason.place</title>
@@ -15,9 +17,9 @@
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="/canopy/branches.js">
   <script type="module" src="/canopy/navigation.js"></script>
-  <script type="module" src="/canopy/breeze.js?v=4"></script>
-  <link rel="stylesheet" href="/css/base.css?v=10">
-  <link rel="stylesheet" href="/css/layout.css?v=12">
+  <script type="module" src="/canopy/breeze.js?v=5"></script>
+  <link rel="stylesheet" href="/css/base.css?v=11">
+  <link rel="stylesheet" href="/css/layout.css?v=13">
   <link rel="stylesheet" href="/css/view-transitions.css?v=10">
   <link rel="stylesheet" href="/css/catalogue.css?v=11">
   <link rel="stylesheet" href="/css/recipe.css?v=10">
