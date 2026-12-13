@@ -37,42 +37,78 @@ function fit() {
 }
 fit();
 addEventListener("resize", fit);
-// Each gust has a centre time, duration and strength.
-function wind(t) {
-  const phase = (t + 32) % 32;
-  let force = 0;
-  for (const [when, span, power] of [
-    [2, 1.1, 0.86],
-    [4.3, 0.67, 0.37],
-    [10, 1.55, 0.62],
-    [11.8, 0.65, 0.41],
-    [17, 0.75, 0.44],
-    [21, 1.32, 1],
-    [24, 0.93, 0.45],
-    [28, 0.82, 0.2],
-  ]) {
-    const d = (phase - when) / span;
-    force += power * exp(-d * d);
-  }
-  return force;
+
+// Sample a smooth, unbounded noise field. Nearby twigs share the same
+// eddies; leaf flutter uses separate coordinates in the same field.
+function lattice(x, y) {
+  let n = Math.imul(x, 0x1f123bb5) ^ Math.imul(y, 0x5f356495);
+  n = Math.imul(n ^ (n >>> 16), 0x7feb352d);
+  n = Math.imul(n ^ (n >>> 15), 0x846ca68b);
+  return (n ^ (n >>> 16)) / 2147483648;
 }
-function draw(t) {
-  for (const [index, { ctx: c, wood }] of layers.entries()) {
+
+function mix(a, b, t) {
+  return a + (b - a) * t * t * (3 - 2 * t);
+}
+
+function noise(x, y) {
+  const i = Math.floor(x), j = Math.floor(y);
+  return mix(
+    mix(lattice(i, j), lattice(i + 1, j), x - i),
+    mix(lattice(i, j + 1), lattice(i + 1, j + 1), x - i),
+    y - j,
+  );
+}
+
+function gaussian() {
+  return Math.sqrt(-2 * Math.log(1 - Math.random())) * cos(2 * Math.PI * Math.random());
+}
+
+// Fixed simulation steps keep the spring response independent of refresh rate.
+// A six-second OU process controls the prevailing breeze, not individual leaves.
+const step = 1 / 30;
+const memory = exp(-step / 6);
+const innovation = Math.sqrt(1 - memory * memory);
+let prevailing = gaussian();
+let time = Math.random() * 10000;
+let travel = Math.random() * 100000;
+
+function advance() {
+  time += step;
+  prevailing = prevailing * memory + innovation * gaussian();
+  const speed = 0.42 + 0.24 * Math.tanh(prevailing);
+  travel += step * (150 + 290 * speed);
+
+  for (const [index, { wood }] of layers.entries()) {
+    for (const b of wood) {
+      const [, x0, y0, a, , depth, , seed] = b;
+      // Sweep broad gusts and finer ripples across the resting canopy.
+      const x = x0 + travel - index * 95 - depth * 18;
+      const y = y0 + index * 65;
+      const gust =
+        0.44 * noise(x / 660, y / 580) +
+        0.21 * noise(x / 245, y / 200) +
+        0.095 * noise(x / 94, y / 83);
+      b.wind = Math.max(0.09, Math.min(1.1, speed + gust));
+      const flex = (depth * depth) / 16;
+      const push = sin(a) * (0.85 + 0.15 * cos(seed)) + 0.25 * sin(seed);
+      const ripple = noise(time * 2.4, seed * 29);
+      const target = flex * (push * b.wind * 0.125 + (0.023 + b.wind * 0.035) * ripple);
+      const stiffness = 0.08 + depth * 0.022 + 0.02 * cos(seed);
+      b.velocity = ((b.velocity || 0) + (target - (b.bend || 0)) * stiffness) * 0.78;
+      b.bend = (b.bend || 0) + b.velocity;
+    }
+  }
+}
+
+function draw() {
+  for (const { ctx: c, wood } of layers) {
     c.clearRect(-64, -64, 1430, 710);
     for (const b of wood) {
-      const [parent, x0, y0, a, len, depth, leaves, seed] = b;
+      const [parent, x0, y0, a, len, , leaves] = b;
       const p = wood[parent],
         x = p ? p.x : x0,
         y = p ? p.y : y0;
-      // Delay the gust across the canopy; distal branches inherit their parent’s bend.
-      const local = t - (1300 - x0) / 520 - y0 / 1100 - index * 0.32 - depth * 0.065;
-      const gust = wind(local);
-      const flex = (depth * depth) / 16;
-      const push = sin(a) * (0.85 + 0.15 * cos(seed)) + 0.25 * sin(seed);
-      const target =
-        flex * (push * (gust * 0.125 + 0.012 * sin(local * 2 + seed)) + gust * 0.035 * sin(5 * local + seed));
-      b.v = ((b.v || 0) + (target - (b.bend || 0)) * 0.17) * 0.78;
-      b.bend = (b.bend || 0) + b.v;
       b.turn = (p ? p.turn : 0) + b.bend;
       const angle = a + b.turn;
       b.x = x + len * cos(angle);
@@ -88,9 +124,11 @@ function draw(t) {
       for (const [dx, dy, az, l, w, phi] of leaves) {
         const u = b.x + dx * co - dy * si,
           v = b.y + dx * si + dy * co;
-        const flutter = sin(t * (6.5 + phi) + phi * 4) + 0.42 * sin(16 * t + phi);
-        const theta = az + b.turn + gust * (0.19 * flutter + 0.21 * sin(az)) + 0.022 * sin(t * 3 + phi);
-        const width = w * (0.8 + 0.2 * cos(phi + gust * flutter * 2.8) - 0.24 * gust * sin(phi + flutter));
+        const flutter = noise(time * (3 + phi * 0.45), phi * 170) +
+          0.4 * noise(time * 8, phi * 71);
+        const twist = (0.065 + 0.16 * b.wind) * flutter;
+        const theta = az + b.turn + 0.21 * b.wind * sin(az) + twist;
+        const width = w * (0.8 + 0.2 * cos(phi + 13 * twist) - 0.24 * b.wind * sin(phi + flutter));
         const X = cos(theta) * l,
           Y = sin(theta) * l,
           A = -sin(theta) * width,
@@ -123,14 +161,17 @@ function draw(t) {
     }
   }
 }
-let elapsed = 0,
-  last = 0,
-  frame = 0;
+
+let pending = 0, last = 0, frame = 0;
 function tick(now) {
-  if (now - last >= 32) {
-    elapsed += Math.min(65, now - last) / 1000;
-    last = now;
-    draw(elapsed);
+  pending += Math.min(0.1, (now - last) / 1000);
+  last = now;
+  if (pending >= step) {
+    while (pending >= step) {
+      advance();
+      pending -= step;
+    }
+    draw();
   }
   frame = requestAnimationFrame(tick);
 }
@@ -166,6 +207,8 @@ new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   sync();
 }).observe(light);
-draw(0);
+// Settle the springs before painting so the first frame is mid-breeze.
+for (let i = 0; i < 24; i++) advance();
+draw();
 motion.hidden = false;
 sync();
