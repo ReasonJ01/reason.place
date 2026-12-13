@@ -1,5 +1,6 @@
 import geometry from "./branches.js";
 const dark = matchMedia("(prefers-color-scheme: dark)");
+let night = dark.matches;
 const light = document.querySelector("#light");
 // Half-resolution layers with a margin for the blur around the drawing.
 const { cos, sin, exp } = Math;
@@ -154,7 +155,7 @@ function draw() {
 
 let pending = 0, last = 0, frame = 0;
 function tick(now) {
-  pending += (dark.matches ? 0.54 : 1) * Math.min(0.1, (now - last) / 1000);
+  pending += (night ? 0.54 : 1) * Math.min(0.1, (now - last) / 1000);
   last = now;
   if (pending >= step) {
     while (pending >= step) {
@@ -192,20 +193,23 @@ function sync() {
   clearTimeout(timer);
   light.querySelectorAll(".firefly").forEach(dot => dot.remove());
   if (document.hidden || !visible || reduced.matches) return;
-  if (dark.matches) firefly(true);
+  if (night) firefly(true);
   last = performance.now();
   frame = requestAnimationFrame(tick);
 }
 
 function paintTheme() {
   for (const { ctx } of layers) {
-    ctx.fillStyle = ctx.strokeStyle = dark.matches ? "#080f0b" : "#123524";
+    ctx.fillStyle = ctx.strokeStyle = night ? "#080f0b" : "#123524";
   }
   draw();
   sync();
 }
 
-dark.addEventListener("change", paintTheme);
+dark.addEventListener("change", event => {
+  night = event.matches;
+  paintTheme();
+});
 reduced.addEventListener("change", sync);
 document.addEventListener("visibilitychange", sync);
 new IntersectionObserver(([entry]) => {
