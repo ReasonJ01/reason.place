@@ -1,6 +1,6 @@
 # Recipe Notebook
 
-A personal recipe notebook at https://reason.place/recipes/, set in Inter on warm neutrals. The catalogue is a typographic index-card grid: each entry shows a number, category, timing, title and key ingredients. There are no photographs, so pages load with type and CSS only. Recipes are reading pages with grouped ingredients, a numbered method, and kitchen notes. The layout stacks on mobile, and recipe pages use two columns on wider screens. Print styles use the same type-led layout. Timers and ingredient checkboxes have been removed.
+A personal recipe notebook at https://reason.place/recipes/, set in Source Sans 3 on ivory. The catalogue is a typographic index-card grid: each entry shows category, timing, title and key ingredients. The canopy is decorative and stays still with reduced motion. Recipes are reading pages with grouped ingredients, a numbered method, and kitchen notes. The layout stacks on mobile, and recipe pages use two columns on wider screens. Print styles use the same type-led layout. Timers and ingredient checkboxes have been removed.
 
 ## Quick Start
 

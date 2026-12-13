@@ -20,6 +20,8 @@ const ingredientName = (line) => {
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "public/_headers": "_headers" });
+  eleventyConfig.addPassthroughCopy({ "public/fonts": "fonts" });
+  eleventyConfig.addPassthroughCopy({ "public/canopy": "canopy" });
   eleventyConfig.addPassthroughCopy({ "public/css": "css" });
   eleventyConfig.addPassthroughCopy({ "public/icons": "icons" });
   eleventyConfig.addPassthroughCopy({ "public/manifest.webmanifest": "manifest.webmanifest" });

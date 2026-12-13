@@ -2,7 +2,6 @@
 {% set time = recipe.data.cook_time or recipe.data.prep_time %}
 <article class="recipe-card">
   <a class="recipe-card__link" href="/recipes/{{ recipe.data.title | slug }}/">
-    <span class="recipe-card__number" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
     <div class="recipe-card__body">
       <p class="recipe-card__eyebrow">
         {% if category %}<span class="recipe-card__category">{{ category }}</span>{% endif %}
