@@ -3,12 +3,6 @@
   padding-block: clamp(3.4rem,8vw,7rem) clamp(2.5rem,5.5vw,5rem);
 }
 
-.notebook-heading__eyebrow {
-  margin-bottom: 1rem;
-  color: var(--color-accent);
-  font: 500 1rem/1.35 var(--font-meta);
-}
-
 .notebook-heading h1 {
   max-width: 18ch;
   color: var(--color-accent-hover);
@@ -82,14 +76,6 @@
 .recipe-card__link:hover .recipe-card__title,
 .recipe-card__link:focus-visible .recipe-card__title {
   text-decoration-color: var(--color-accent);
-}
-
-.recipe-card__ingredients {
-  margin-top: .42rem;
-  color: var(--color-text-muted);
-  font-size: 1.06rem;
-  line-height: 1.55;
-  overflow-wrap: anywhere;
 }
 
 .recipe-card__link:focus-visible {

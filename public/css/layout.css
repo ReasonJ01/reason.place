@@ -32,23 +32,12 @@ nav a {
   text-decoration: none;
 }
 nav a[aria-current] {
-
   font-weight: 600;
 }
 
-.home { max-width: 56rem; }
-.home h2 {
-  font-size: 1.8rem;
-  font-weight: 540;
-  color: var(--color-accent-hover);
-}
-.home h2 a { color: inherit; text-decoration: none; }
+.home a { color: inherit; text-decoration: none; }
 .home a:hover { text-decoration: underline; }
-.home p {
-  margin: 0 0 1.6rem;
-  color: var(--color-text-muted);
-  font-size: 1.125rem;
-}
+
 .site-footer {
   display: flex;
   flex-wrap: wrap;

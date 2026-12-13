@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,9 +15,9 @@
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <script type="module" src="/canopy/breeze.js"></script>
   <link rel="stylesheet" href="/css/base.css?v=10">
-  <link rel="stylesheet" href="/css/layout.css?v=10">
+  <link rel="stylesheet" href="/css/layout.css?v=11">
   <link rel="stylesheet" href="/css/view-transitions.css?v=10">
-  <link rel="stylesheet" href="/css/catalogue.css?v=10">
+  <link rel="stylesheet" href="/css/catalogue.css?v=11">
   <link rel="stylesheet" href="/css/recipe.css?v=10">
   <link rel="stylesheet" href="/css/print.css?v=10" media="print">
   {% if recipe or page.url == "/recipes/" %}<link rel="manifest" href="/manifest.webmanifest">{% endif %}
@@ -28,15 +28,16 @@
   <div class="notebook">
     <header class="site-header">
       <a class="wordmark" href="/">reason<span>.</span>place</a>
+      {% if page.url != "/" %}
       <nav aria-label="Main">
         <a href="/recipes/" {% if recipe or page.url == "/recipes/" %}aria-current="true"{% endif %}>Recipes</a>
       </nav>
+      {% endif %}
     </header>
     <main id="main" tabindex="-1">
       {{ content | safe }}
     </main>
     <footer class="site-footer">
-      <a href="/">reason.place</a>
       <button type="button" id="motion" hidden>Pause canopy</button>
       {% if recipe %}<a href="/recipes/">All recipes <span aria-hidden="true">↑</span></a>{% endif %}
     </footer>

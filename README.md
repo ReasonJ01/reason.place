@@ -3,7 +3,7 @@
 One Eleventy build serves the homepage and [Recipes](/RECIPES.md) at /recipes/.
 Use Node 22, npm ci, npm run check, then npm run serve.
 
-- src/index.njk: homepage. The catalogue link uses the current recipe count.
+- src/index.njk: homepage with a link to the catalogue.
 - src/recipes/: recipe Markdown. Keep titles stable for existing permalinks.
 - public/: shared styles, artwork and the recipe-scoped service worker.
 - sites/recipes/: legacy hostname redirects only, excluded from the main build.

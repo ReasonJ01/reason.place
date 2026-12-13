@@ -5,19 +5,6 @@ const { parseRecipe } = require("./scripts/recipe-format");
 
 const md = new markdownIt();
 
-const amount = /^[\d\s.,/+%¼½¾⅓⅔⅛⅜⅝⅞–—-]+(?:cups?|tablespoons?|tbsp\.?|teaspoons?|tsp\.?|grams?|g|kg|ml|l|cl|oz|lb|pinch(?:es)?|handful|splash|dash|large|medium|small|rounded|heaped|level)?\b\.?\s*(?:\([^)]*\)\s*)?/i;
-
-const ingredientName = (line) => {
-  let text = line
-    .replace(/^[-*]\s+/, "")
-    .replace(/^[A-Za-z][A-Za-z &-]*:\s+/, "")
-    .replace(/^(?:about|roughly|approximately|approx\.?)\s+/i, "");
-  for (let i = 0; i < 3; i++) {
-    text = text.replace(amount, "").replace(/^(?:of|very)\s+/i, "");
-  }
-  return text.split(",")[0].trim();
-};
-
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "public/_headers": "_headers" });
   eleventyConfig.addPassthroughCopy({ "public/fonts": "fonts" });
@@ -45,21 +32,6 @@ module.exports = function (eleventyConfig) {
     const fullPath = path.join(process.cwd(), inputPath);
     if (!fs.existsSync(fullPath)) return {};
     return parseRecipe(fs.readFileSync(fullPath, "utf8")).sections;
-  });
-
-  eleventyConfig.addFilter("keyIngredients", function (inputPath, limit = 4) {
-    if (!inputPath) return "";
-    const fullPath = path.join(process.cwd(), inputPath);
-    if (!fs.existsSync(fullPath)) return "";
-    const ingredients = parseRecipe(fs.readFileSync(fullPath, "utf8")).sections.Ingredients || "";
-    const names = [];
-    for (const line of ingredients.split("\n").map((item) => item.trim()).filter(Boolean)) {
-      const name = ingredientName(line);
-      if (!name || names.some((seen) => seen.toLowerCase() === name.toLowerCase())) continue;
-      names.push(name);
-      if (names.length === limit) break;
-    }
-    return names.join(" · ");
   });
 
   eleventyConfig.addFilter("ingredientGroups", function (text) {
