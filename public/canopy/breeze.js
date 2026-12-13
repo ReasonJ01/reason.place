@@ -101,6 +101,13 @@ function advance() {
   }
 }
 
+// One oak silhouette, with the stem at the origin and the tip pointing right.
+const oakLeaf = new Path2D(
+  "M0 0 C-4 12 3 19 12 13 Q24 5 19 18 C13 34 29 34 36 22 Q44 10 43 24 C42 42 59 42 64 26 Q68 15 73 26 C80 36 92 28 85 15 " +
+  "Q81 9 91 10 C109 10 106 -13 91 -11 Q80 -10 85 -18 C91 -32 76 -35 71 -24 " +
+  "Q65 -11 62 -26 C58 -44 40 -38 42 -23 Q45 -9 33 -22 C22 -34 12 -26 18 -15 Q20 -7 10 -14 C0 -20 -5 -9 0 0Z",
+);
+
 function draw() {
   for (const { ctx: c, wood } of layers) {
     c.clearRect(-64, -64, 1430, 710);
@@ -121,42 +128,26 @@ function draw() {
       if (!leaves.length) continue;
       const co = cos(b.turn),
         si = sin(b.turn);
-      for (const [dx, dy, az, l, w, phi] of leaves) {
+      for (const [dx, dy, az, length, , phi] of leaves) {
         const u = b.x + dx * co - dy * si,
           v = b.y + dx * si + dy * co;
         const flutter = noise(time * (3 + phi * 0.45), phi * 170) +
           0.4 * noise(time * 8, phi * 71);
         const twist = (0.065 + 0.16 * b.wind) * flutter;
         const theta = az + b.turn + 0.21 * b.wind * sin(az) + twist;
-        const width = w * (0.8 + 0.2 * cos(phi + 13 * twist) - 0.24 * b.wind * sin(phi + flutter));
-        const X = cos(theta) * l,
-          Y = sin(theta) * l,
-          A = -sin(theta) * width,
-          B = cos(theta) * width;
+        const roll = 0.8 + 0.2 * cos(phi + 13 * twist) - 0.24 * b.wind * sin(phi + flutter);
+        const spread = length * roll * (0.85 + 0.15 * sin(phi));
         c.beginPath();
         c.moveTo(b.x, b.y);
         c.lineTo(u, v);
         c.lineWidth = 1.45;
         c.stroke();
-        c.beginPath();
-        c.moveTo(u, v);
-        c.bezierCurveTo(
-          u + 0.2 * X + 1.5 * A,
-          v + 0.2 * Y + 1.5 * B,
-          u + 0.68 * X + A,
-          v + 0.68 * Y + B,
-          u + X,
-          v + Y,
-        );
-        c.bezierCurveTo(
-          u + 0.6 * X - 1.25 * A,
-          v + 0.6 * Y - 1.25 * B,
-          u + 0.18 * X - A,
-          v + 0.18 * Y - B,
-          u,
-          v,
-        );
-        c.fill();
+        c.save();
+        c.translate(u, v);
+        c.rotate(theta);
+        c.scale(length / 100, spread / 100);
+        c.fill(oakLeaf);
+        c.restore();
       }
     }
   }

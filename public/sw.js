@@ -4,7 +4,7 @@ const STATIC_ASSETS = [
   "/recipes/",
   "/fonts/source-sans-3.woff2",
   "/canopy/navigation.js",
-  "/canopy/breeze.js?v=2",
+  "/canopy/breeze.js?v=3",
   "/canopy/branches.js",
   "/css/base.css?v=10",
   "/css/layout.css?v=11",
