@@ -1,0 +1,89 @@
+/* Warm neutrals, clear type, and quiet structure. */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-alt: #f6f5f4;
+  --color-surface: #ffffff;
+  --color-text: #31302e;
+  --color-text-muted: #615d59;
+  --color-text-subtle: #a39e98;
+  --color-accent: #0075de;
+  --color-accent-hover: #005bab;
+  --color-accent-soft: #f2f9ff;
+  --color-border: rgba(0, 0, 0, .1);
+  --color-border-strong: rgba(0, 0, 0, .16);
+  --color-note: #f6f5f4;
+  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-meta: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+  --shadow-card:
+    rgba(0, 0, 0, .04) 0 4px 18px,
+    rgba(0, 0, 0, .027) 0 2px 7.8px,
+    rgba(0, 0, 0, .02) 0 .8px 2.9px,
+    rgba(0, 0, 0, .01) 0 .175px 1px;
+  --shadow-hover:
+    rgba(0, 0, 0, .05) 0 8px 28px,
+    rgba(0, 0, 0, .035) 0 3px 10px,
+    rgba(0, 0, 0, .02) 0 1px 3px;
+  --space-unit: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: light; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+}
+a:hover { color: var(--color-accent-hover); }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 5px;
+}
+
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { text-wrap: pretty; }
+h1, h2, h3 { letter-spacing: -.025em; }
+
+::selection { background: #dcecff; color: var(--color-text); }
+
+.skip-link {
+  position: fixed;
+  top: .5rem;
+  left: 1rem;
+  z-index: 10;
+  padding: .65rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: white;
+  transform: translateY(-200%);
+  font-family: var(--font-meta);
+  font-size: .875rem;
+}
+.skip-link:focus { transform: translateY(0); color: white; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  .recipe-card { transition: none; }
+}

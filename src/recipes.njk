@@ -1,0 +1,17 @@
+---
+layout: layout.njk
+title: Recipes
+permalink: /recipes/
+---
+
+<header class="notebook-heading">
+  <p class="notebook-heading__eyebrow">{{ collections.recipes | length }} recipes</p>
+  <h1>Recipe notebook</h1>
+  <p class="notebook-heading__intro">Baking, cooking, and notes worth making again.</p>
+</header>
+
+<div class="catalogue">
+  {% for recipe in collections.recipes %}
+  {% include "recipe-card.njk" %}
+  {% endfor %}
+</div>

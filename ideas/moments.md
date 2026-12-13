@@ -27,7 +27,6 @@ The collection of microsites should represent small, deliberate facets of person
 Examples already present or being explored:
 
 - Recipes — what you like to make and eat.
-- Scents — taste in fragrance and materials.
 - Postcards — places that stuck with you and the memories attached to them.
 - Moments — small sensory, social, and atmospheric states that you value.
 
