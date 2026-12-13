@@ -3,7 +3,7 @@ const supportsOffline = "serviceWorker" in navigator && !["localhost", "127.0.0.
 const isRecipe = url => url.pathname.startsWith("/recipes/");
 
 function registerWorker() {
-  return navigator.serviceWorker.register("/recipes/sw.js").then(() => navigator.serviceWorker.ready);
+  return navigator.serviceWorker.register("/recipes/sw.js");
 }
 
 if (supportsOffline && isRecipe(location)) registerWorker().catch(() => {});
@@ -11,7 +11,21 @@ if (supportsOffline && isRecipe(location)) registerWorker().catch(() => {});
 // A visit starting at / is outside the recipe worker's scope, even after
 // same-document navigation. Save these visits in the worker's existing cache.
 async function saveVisit(url, response) {
-  await registerWorker();
+  // navigator.serviceWorker.ready never resolves for a document created at /.
+  const registration = await registerWorker();
+  const worker = registration.installing || registration.waiting || registration.active;
+  if (!worker) return;
+  if (worker.state !== "activated") {
+    await new Promise(resolve => {
+      function settled() {
+        if (worker.state !== "activated" && worker.state !== "redundant") return;
+        worker.removeEventListener("statechange", settled);
+        resolve();
+      }
+      worker.addEventListener("statechange", settled);
+      settled();
+    });
+  }
   const name = (await caches.keys()).find(key => key.startsWith("recipe-catalogue-"));
   if (name) await (await caches.open(name)).put(url, response);
 }
