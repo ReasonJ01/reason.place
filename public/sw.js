@@ -1,14 +1,14 @@
-const CACHE_NAME = "recipe-catalogue-v6";
+const CACHE_NAME = "recipe-catalogue-v7";
 
 const STATIC_ASSETS = [
   "/recipes/",
-  "/css/base.css?v=7",
-  "/css/layout.css?v=7",
-  "/css/catalogue.css?v=7",
-  "/css/recipe.css?v=7",
-  "/css/print.css?v=7",
+  "/css/base.css?v=8",
+  "/css/layout.css?v=8",
+  "/css/catalogue.css?v=8",
+  "/css/recipe.css?v=8",
+  "/css/print.css?v=8",
   "/manifest.webmanifest",
-  "/css/view-transitions.css?v=7",
+  "/css/view-transitions.css?v=8",
 ];
 
 self.addEventListener("install", (event) => {

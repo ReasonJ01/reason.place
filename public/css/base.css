@@ -6,9 +6,9 @@
   --color-text: #31302e;
   --color-text-muted: #615d59;
   --color-text-subtle: #a39e98;
-  --color-accent: #0075de;
-  --color-accent-hover: #005bab;
-  --color-accent-soft: #f2f9ff;
+  --color-accent: #004225;        /* British racing green */
+  --color-accent-hover: #123524;  /* Phthalo green */
+  --color-accent-soft: #e9f1ec;
   --color-border: rgba(0, 0, 0, .1);
   --color-border-strong: rgba(0, 0, 0, .16);
   --color-note: #f6f5f4;
@@ -66,7 +66,7 @@ h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { text-wrap: pretty; }
 h1, h2, h3 { letter-spacing: -.025em; }
 
-::selection { background: #dcecff; color: var(--color-text); }
+::selection { background: #cfe3d8; color: var(--color-text); }
 
 .skip-link {
   position: fixed;
