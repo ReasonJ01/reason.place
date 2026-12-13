@@ -3,7 +3,10 @@
   :root { --color-text: #000; --color-accent: #000; --color-text-muted: #444; --color-border: #ccc; }
   body { background: white; font-size: 10pt; }
   .notebook { max-width: none; border: 0; padding: 0; }
-  .site-header, .site-footer, .skip-link, .recipe-image { display: none; }
+  .catalogue { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+  .recipe-card { break-inside: avoid; }
+  .recipe-card__title { font-size: 12pt; }
+  .site-header, .site-footer, .skip-link { display: none; }
   .recipe-header { display: block; padding: 0 0 1.5rem; }
   .recipe-title { font-size: 28pt; max-width: none; }
   .recipe-meta { margin-top: .75rem; gap: 1rem 2rem; }

@@ -9,15 +9,17 @@ description: A few things I care about, kept here.
   <section>
     <h2><a href="/recipes/">Recipes <span aria-hidden="true">→</span></a></h2>
     <p>Rather tasty, or so I’ve been told.</p>
-    <div class="shelf">
+    <ol class="shelf">
       {% for recipe in collections.recipes %}
       {% if recipe.fileSlug in ["brownies", "focaccia", "lemon-olive-oil-cake"] %}
-      <a href="/recipes/{{ recipe.data.title | slug }}/">
-        {% if recipe.data.image %}<img src="/images/{{ recipe.data.image }}" alt="">{% endif %}
-        {{ recipe.data.title | escape }}
-      </a>
+      <li class="shelf__item">
+        <a href="/recipes/{{ recipe.data.title | slug }}/">
+          <span class="shelf__category">{{ recipe.data.category }}</span>
+          <span class="shelf__title">{{ recipe.data.title | escape }}</span>
+        </a>
+      </li>
       {% endif %}
       {% endfor %}
-    </div>
+    </ol>
   </section>
 </div>

@@ -1,6 +1,6 @@
 ---
 title: Brownies
-image: brownie.png
+category: Traybake
 prep_time: 15 min
 cook_time: 30 min
 servings: 12

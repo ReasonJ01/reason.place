@@ -12,7 +12,7 @@ permalink: "/recipes/{{ recipe.data.title | slug }}/"
 {% set instructions = sections.Instructions | instructionsToList %}
 
 <article class="recipe">
-  <header class="recipe-header{% if recipe.data.image %} recipe-header--illustrated{% endif %}">
+  <header class="recipe-header">
     <div class="recipe-header__text">
       {% if recipe.data.categories and recipe.data.categories.length %}
       <p class="recipe-categories">{{ recipe.data.categories | join(" · ") }}</p>
@@ -29,11 +29,6 @@ permalink: "/recipes/{{ recipe.data.title | slug }}/"
       <p class="recipe-source">Adapted from {% if recipe.data.source_url %}<a href="{{ recipe.data.source_url }}" target="_blank" rel="noopener noreferrer">{{ recipe.data.source }}</a>{% else %}{{ recipe.data.source }}{% endif %}</p>
       {% endif %}
     </div>
-    {% if recipe.data.image %}
-    <figure class="recipe-image">
-      <img src="/images/{{ recipe.data.image }}" alt="{{ recipe.data.title }}" width="800" height="800" fetchpriority="high">
-    </figure>
-    {% endif %}
   </header>
 
   <div class="recipe-body">
