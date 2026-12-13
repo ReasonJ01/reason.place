@@ -1,4 +1,5 @@
 import geometry from "./branches.js";
+const dark = matchMedia("(prefers-color-scheme: dark)");
 const light = document.querySelector("#light");
 // Half-resolution layers with a margin for the blur around the drawing.
 const { cos, sin, exp } = Math;
@@ -10,7 +11,6 @@ const layers = geometry.map(([blur, density, wood]) => {
   light.append(canvas);
   const ctx = canvas.getContext("2d");
   ctx.setTransform(0.5, 0, 0, 0.5, 32, 32);
-  ctx.fillStyle = ctx.strokeStyle = "#123524";
   ctx.lineCap = "round";
   return { ctx, wood, blur, canvas, density };
 });
@@ -19,7 +19,7 @@ function fit() {
   const scale = Math.max(h / 580, light.clientWidth / 1300);
   for (const { canvas, blur, density } of layers) {
     canvas.style.cssText =
-      "opacity:" +
+      "--density:" +
       density +
       ";width:" +
       1430 * scale +
@@ -154,7 +154,7 @@ function draw() {
 
 let pending = 0, last = 0, frame = 0;
 function tick(now) {
-  pending += Math.min(0.1, (now - last) / 1000);
+  pending += (dark.matches ? 0.54 : 1) * Math.min(0.1, (now - last) / 1000);
   last = now;
   if (pending >= step) {
     while (pending >= step) {
@@ -168,18 +168,45 @@ function tick(now) {
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 let visible = false;
-let paused = reduced.matches;
+let timer;
+function firefly(first = false) {
+  const dot = document.createElement("span");
+  dot.className = "firefly";
+  dot.style.left = (first ? 78 : 9 + 82 * Math.random()) + "%";
+  dot.style.top = (first ? 33 : 10 + 70 * Math.random()) + "%";
+  light.append(dot);
+
+  const dx = Math.random() * 50 - 25;
+  const dy = -15 - 30 * Math.random();
+  const flight = dot.animate([
+    { opacity: 0, transform: "translate(0, 0)" },
+    { opacity: 0.55 + Math.random() * 0.4, transform: `translate(${dx * 0.4}px, ${dy * 0.55}px)`, offset: 0.42 },
+    { opacity: 0, transform: `translate(${dx}px, ${dy}px)` },
+  ], { duration: 2700 + Math.random() * 2300, easing: "ease-in-out" });
+  flight.onfinish = () => dot.remove();
+  timer = setTimeout(firefly, 2250 + Math.random() * 4350);
+}
+
 function sync() {
   cancelAnimationFrame(frame);
-  if (!document.hidden && visible && !paused) {
-    last = performance.now();
-    frame = requestAnimationFrame(tick);
-  }
+  clearTimeout(timer);
+  light.querySelectorAll(".firefly").forEach(dot => dot.remove());
+  if (document.hidden || !visible || reduced.matches) return;
+  if (dark.matches) firefly(true);
+  last = performance.now();
+  frame = requestAnimationFrame(tick);
 }
-reduced.addEventListener("change", () => {
-  paused = reduced.matches;
+
+function paintTheme() {
+  for (const { ctx } of layers) {
+    ctx.fillStyle = ctx.strokeStyle = dark.matches ? "#080f0b" : "#123524";
+  }
+  draw();
   sync();
-});
+}
+
+dark.addEventListener("change", paintTheme);
+reduced.addEventListener("change", sync);
 document.addEventListener("visibilitychange", sync);
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
@@ -187,5 +214,4 @@ new IntersectionObserver(([entry]) => {
 }).observe(light);
 // Settle the springs before painting so the first frame is mid-breeze.
 for (let i = 0; i < 24; i++) advance();
-draw();
-sync();
+paintTheme();
