@@ -2,10 +2,10 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { parseRecipe } = require("./recipe-format");
 
-const fields = new Set(["title", "image", "prep_time", "cook_time", "servings", "categories", "source", "source_url"]);
+const fields = new Set(["title", "category", "prep_time", "cook_time", "servings", "categories", "source", "source_url"]);
 const nonempty = (value) => typeof value === "string" && value.trim().length > 0;
 
-function validateRecipe(text, imagesDir) {
+function validateRecipe(text) {
   const errors = [];
   let recipe;
   try { recipe = parseRecipe(text); } catch (error) { return [error.message]; }
@@ -14,7 +14,7 @@ function validateRecipe(text, imagesDir) {
   for (const field of Object.keys(data)) {
     if (!fields.has(field)) errors.push(`Unknown field "${field}"; check the recipe format in README.md.`);
   }
-  for (const field of ["prep_time", "cook_time", "source"]) {
+  for (const field of ["category", "prep_time", "cook_time", "source"]) {
     if (field in data && !nonempty(data[field])) errors.push(`${field} must be non-empty text, or omitted.`);
   }
   if ("servings" in data && !(nonempty(data.servings) || (typeof data.servings === "number" && Number.isFinite(data.servings) && data.servings > 0))) {
@@ -29,17 +29,6 @@ function validateRecipe(text, imagesDir) {
       if (!nonempty(data.source_url) || !["https:", "http:"].includes(url.protocol)) throw new Error();
     } catch { errors.push("source_url must be an http or https URL."); }
     if (!nonempty(data.source)) errors.push("Include source with source_url so the attribution is displayed.");
-  }
-  if ("image" in data) {
-    if (!nonempty(data.image)) {
-      errors.push("image must name an existing file, or be omitted. Images are optional.");
-    } else {
-      const root = path.resolve(imagesDir);
-      const target = path.resolve(root, data.image);
-      if (!target.startsWith(root + path.sep) || !fs.existsSync(target) || !fs.statSync(target).isFile()) {
-        errors.push(`Image "${data.image}" is missing from public/images; add it or omit image.`);
-      }
-    }
   }
   for (const [name, pattern, format] of [
     ["Ingredients", /^[-*]\s+\S/, "- ingredient"],
@@ -61,7 +50,7 @@ function validateDirectory(root = path.resolve(__dirname, "..")) {
   const files = fs.readdirSync(recipeDir).filter((file) => file.endsWith(".md")).sort();
   let failed = false;
   for (const file of files) {
-    const errors = validateRecipe(fs.readFileSync(path.join(recipeDir, file), "utf8"), path.join(root, "public/images"));
+    const errors = validateRecipe(fs.readFileSync(path.join(recipeDir, file), "utf8"));
     for (const error of errors) console.error(`${file}: ${error}`);
     failed ||= errors.length > 0;
   }

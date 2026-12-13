@@ -16,14 +16,14 @@ function setup(fetch) {
     caches: {
       match: async (request) => entries.get(request.url),
       open: async () => cache,
-      keys: async () => ["recipe-catalogue-v1", "recipe-catalogue-v2", "recipe-catalogue-v3", "recipe-catalogue-v4", "recipe-catalogue-v5", "unrelated-cache"],
+      keys: async () => ["recipe-catalogue-v1", "recipe-catalogue-v2", "recipe-catalogue-v3", "recipe-catalogue-v4", "recipe-catalogue-v5", "recipe-catalogue-v6", "recipe-catalogue-v7", "recipe-catalogue-v8", "unrelated-cache"],
       delete: async (key) => deleted.push(key),
     },
   });
-  const navigate = async (url = self.location.origin + "/recipes/") => {
+  const navigate = async (url = self.location.origin + "/recipes/", mode = "navigate") => {
     let result;
     const pending = [];
-    handlers.fetch({ request: { method: "GET", mode: "navigate", url }, respondWith: (promise) => { result = promise; }, waitUntil: (promise) => pending.push(promise) });
+    handlers.fetch({ request: { method: "GET", mode, headers: { get: () => "text/html" }, url }, respondWith: (promise) => { result = promise; }, waitUntil: (promise) => pending.push(promise) });
     await Promise.all(pending);
     return result;
   };
@@ -37,6 +37,19 @@ test("online navigation replaces the old catalogue and caches the new one", asyn
   app.entries.set(url, page("Old catalogue"));
   assert.equal((await app.navigate()).body, "New recipe catalogue");
   assert.equal(app.entries.get(url).body, "New recipe catalogue");
+});
+
+test("same-document page fetches refresh cached HTML and work offline", async () => {
+  let online = true;
+  const app = setup(async () => {
+    if (!online) throw new Error("Offline");
+    return page("Updated recipe");
+  });
+  const url = "https://reason.place/recipes/brownies/";
+  app.entries.set(url, page("Old recipe"));
+  assert.equal((await app.navigate(url, "cors")).body, "Updated recipe");
+  online = false;
+  assert.equal((await app.navigate(url, "cors")).body, "Updated recipe");
 });
 
 test("a previously visited recipe remains available offline", async () => {
@@ -58,7 +71,7 @@ test("activation only removes old recipe caches", async () => {
   let pending;
   app.handlers.activate({ waitUntil: (promise) => { pending = promise; } });
   await pending;
-  assert.deepEqual(app.deleted, ["recipe-catalogue-v1", "recipe-catalogue-v2", "recipe-catalogue-v3", "recipe-catalogue-v4"]);
+  assert.deepEqual(app.deleted, ["recipe-catalogue-v1", "recipe-catalogue-v2", "recipe-catalogue-v3", "recipe-catalogue-v4", "recipe-catalogue-v5", "recipe-catalogue-v6", "recipe-catalogue-v7"]);
 });
 
 test("external requests are left to the browser", async () => {

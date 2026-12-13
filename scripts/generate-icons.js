@@ -9,7 +9,7 @@ if (!fs.existsSync(iconsDir)) {
   fs.mkdirSync(iconsDir, { recursive: true });
 }
 
-const color = { r: 0, g: 117, b: 222 }; // --color-accent
+const color = { r: 0, g: 66, b: 37 }; // --color-accent, British racing green
 
 sizes.forEach((size) => {
   const png = new PNG({ width: size, height: size });

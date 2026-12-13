@@ -1,23 +1,6 @@
 ---
 layout: layout.njk
-description: A few things I care about, kept here.
 ---
-<header class="notebook-heading">
-  <h1>{{ description }}</h1>
+<header class="notebook-heading home">
+  <h1><a href="/recipes/">Recipes <span aria-hidden="true">→</span></a></h1>
 </header>
-<div class="home">
-  <section>
-    <h2><a href="/recipes/">Recipes <span aria-hidden="true">→</span></a></h2>
-    <p>Rather tasty, or so I’ve been told.</p>
-    <div class="shelf">
-      {% for recipe in collections.recipes %}
-      {% if recipe.fileSlug in ["brownies", "focaccia", "lemon-olive-oil-cake"] %}
-      <a href="/recipes/{{ recipe.data.title | slug }}/">
-        {% if recipe.data.image %}<img src="/images/{{ recipe.data.image }}" alt="">{% endif %}
-        {{ recipe.data.title | escape }}
-      </a>
-      {% endif %}
-      {% endfor %}
-    </div>
-  </section>
-</div>

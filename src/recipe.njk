@@ -12,28 +12,23 @@ permalink: "/recipes/{{ recipe.data.title | slug }}/"
 {% set instructions = sections.Instructions | instructionsToList %}
 
 <article class="recipe">
-  <header class="recipe-header{% if recipe.data.image %} recipe-header--illustrated{% endif %}">
+  <header class="recipe-header">
     <div class="recipe-header__text">
-      {% if recipe.data.categories and recipe.data.categories.length %}
-      <p class="recipe-categories">{{ recipe.data.categories | join(" · ") }}</p>
+      {% if recipe.data.category %}
+      <p class="recipe-categories">{{ recipe.data.category | escape }}</p>
       {% endif %}
       <h1 class="recipe-title">{{ recipe.data.title }}</h1>
       {% if recipe.data.prep_time or recipe.data.cook_time or recipe.data.servings %}
       <dl class="recipe-meta">
         {% if recipe.data.prep_time %}<div><dt>Prep</dt><dd>{{ recipe.data.prep_time }}</dd></div>{% endif %}
         {% if recipe.data.cook_time %}<div><dt>Cook</dt><dd>{{ recipe.data.cook_time }}</dd></div>{% endif %}
-        {% if recipe.data.servings %}<div><dt>Yield</dt><dd>{{ recipe.data.servings }}</dd></div>{% endif %}
+        {% if recipe.data.servings %}<div><dt>Makes</dt><dd>{{ recipe.data.servings }}</dd></div>{% endif %}
       </dl>
       {% endif %}
       {% if recipe.data.source %}
       <p class="recipe-source">Adapted from {% if recipe.data.source_url %}<a href="{{ recipe.data.source_url }}" target="_blank" rel="noopener noreferrer">{{ recipe.data.source }}</a>{% else %}{{ recipe.data.source }}{% endif %}</p>
       {% endif %}
     </div>
-    {% if recipe.data.image %}
-    <figure class="recipe-image">
-      <img src="/images/{{ recipe.data.image }}" alt="{{ recipe.data.title }}" width="800" height="800" fetchpriority="high">
-    </figure>
-    {% endif %}
   </header>
 
   <div class="recipe-body">
@@ -60,7 +55,7 @@ permalink: "/recipes/{{ recipe.data.title | slug }}/"
       </section>
       {% if sections.Notes %}
       <aside class="recipe-notes" aria-labelledby="notes-title">
-        <h2 id="notes-title" class="recipe-section__title">Kitchen notes</h2>
+        <h2 id="notes-title" class="recipe-section__title">Notes</h2>
         {{ sections.Notes | markdown | safe }}
       </aside>
       {% endif %}
