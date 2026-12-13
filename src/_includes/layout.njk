@@ -13,6 +13,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16.png">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" src="/canopy/navigation.js"></script>
   <script type="module" src="/canopy/breeze.js"></script>
   <link rel="stylesheet" href="/css/base.css?v=10">
   <link rel="stylesheet" href="/css/layout.css?v=11">
@@ -42,12 +43,5 @@
       {% if recipe %}<a href="/recipes/">All recipes <span aria-hidden="true">↑</span></a>{% endif %}
     </footer>
   </div>
-  {% if recipe or page.url == "/recipes/" %}
-  <script>
-    if ("serviceWorker" in navigator && !["localhost", "127.0.0.1"].includes(location.hostname)) {
-      navigator.serviceWorker.register("/recipes/sw.js");
-    }
-  </script>
-  {% endif %}
 </body>
 </html>

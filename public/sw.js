@@ -3,6 +3,7 @@ const CACHE_NAME = "recipe-catalogue-v8";
 const STATIC_ASSETS = [
   "/recipes/",
   "/fonts/source-sans-3.woff2",
+  "/canopy/navigation.js",
   "/canopy/breeze.js",
   "/canopy/branches.js",
   "/css/base.css?v=10",
@@ -41,7 +42,7 @@ self.addEventListener("fetch", (event) => {
   if (new URL(event.request.url).origin !== self.location.origin) return;
 
   // Always request current pages. Keep a copy for offline visits.
-  if (event.request.mode === "navigate") {
+  if (event.request.mode === "navigate" || event.request.headers.get("Accept")?.includes("text/html")) {
     const response = fetch(event.request).catch(async (error) => {
       const cached = await caches.match(event.request);
       if (cached) return cached;
