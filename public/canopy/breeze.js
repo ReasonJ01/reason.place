@@ -1,6 +1,5 @@
 import geometry from "./branches.js";
 const light = document.querySelector("#light");
-const motion = document.querySelector("#motion");
 // Half-resolution layers with a margin for the blur around the drawing.
 const { cos, sin, exp } = Math;
 const layers = geometry.map(([blur, density, wood]) => {
@@ -170,25 +169,13 @@ function tick(now) {
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 let visible = false;
 let paused = reduced.matches;
-try {
-  const choice = localStorage.getItem("canopy-paused");
-  if (choice !== null) paused = choice === "true";
-} catch {}
 function sync() {
   cancelAnimationFrame(frame);
-  motion.textContent = paused ? "Play canopy" : "Pause canopy";
   if (!document.hidden && visible && !paused) {
     last = performance.now();
     frame = requestAnimationFrame(tick);
   }
 }
-motion.addEventListener("click", () => {
-  paused = !paused;
-  try {
-    localStorage.setItem("canopy-paused", String(paused));
-  } catch {}
-  sync();
-});
 reduced.addEventListener("change", () => {
   paused = reduced.matches;
   sync();
@@ -201,5 +188,4 @@ new IntersectionObserver(([entry]) => {
 // Settle the springs before painting so the first frame is mid-breeze.
 for (let i = 0; i < 24; i++) advance();
 draw();
-motion.hidden = false;
 sync();
