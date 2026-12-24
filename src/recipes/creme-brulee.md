@@ -21,3 +21,6 @@ source_url: https://www.youtube.com/watch?v=9Jja-kf5z4U
 6. Bake until the internal temperature reaches 77–79°C, inserting the thermometer at a shallow angle.
 7. Remove the ramekins from the water bath and allow them to cool at room temperature for 30 minutes.
 8. Cover and refrigerate for at least four hours.
+
+## Notes
+- Add the cream a little at a time, stirring gently after each addition. It’s much easier to mix everything thoroughly without whisking in too much air.
