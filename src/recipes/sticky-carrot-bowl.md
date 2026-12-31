@@ -12,20 +12,20 @@ source_url: https://grubby.co.uk/vegan-recipes/recipe/sticky-carrot-buddha-bowl-
 - Roast carrots and chickpeas: 2 carrots
 - Roast carrots and chickpeas: 1 tin of chickpeas, drained
 - Roast carrots and chickpeas: Olive oil
-- Roast carrots and chickpeas: 1 pod of ground cumin
+- Roast carrots and chickpeas: Ground cumin
 - Roast carrots and chickpeas: Salt and pepper
-- Roast carrots and chickpeas: 2 pods of agave syrup
-- Roast carrots and chickpeas: 1 pack of pumpkin seeds
-- Bulgur and greens: 1 pack of bulgur wheat
-- Bulgur and greens: 1 pod of vegetable stock
-- Bulgur and greens: 1 pack of spinach
-- Pickled radishes: 1 pack of radishes
-- Pickled radishes: 1 sachet of white wine vinegar
+- Roast carrots and chickpeas: Agave syrup
+- Roast carrots and chickpeas: Pumpkin seeds
+- Bulgur and greens: Bulgur wheat
+- Bulgur and greens: Vegetable stock
+- Bulgur and greens: Spinach
+- Pickled radishes: Radishes
+- Pickled radishes: White wine vinegar
 - Pickled radishes: 100 ml boiling water
 - Pickled radishes: 1 tsp caster sugar
-- Orange-tahini dressing: 1 sachet of tahini
+- Orange-tahini dressing: Tahini
 - Orange-tahini dressing: Juice of 1 orange
-- Orange-tahini dressing: 1 pod of wholegrain mustard
+- Orange-tahini dressing: Wholegrain mustard
 - Orange-tahini dressing: 1 garlic clove, peeled and crushed
 - Orange-tahini dressing: Salt and pepper
 
@@ -38,4 +38,4 @@ source_url: https://grubby.co.uk/vegan-recipes/recipe/sticky-carrot-buddha-bowl-
 6. Divide the bulgur and spinach between two bowls. Add the roasted carrots, chickpeas and pumpkin seeds, lift the radishes out of the pickling liquid and add them to the bowls. Spoon over the dressing.
 
 ## Notes
-- Allow 30 minutes in total. The packs, pods and sachets are from Grubby’s meal kit for two.
+- Allow 30 minutes in total.
